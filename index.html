@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TernakSegar Sukabumi — Muhamad Ridwan | J1409251026</title>
+  <meta name="author" content="Muhamad Ridwan - J1409251026"/>
+  <meta name="description" content="Website penjualan produk peternakan premium asal Sukabumi. Dibuat oleh Muhamad Ridwan, Prodi Teknologi dan Manajemen Ternak SV IPB."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #fdf6ee;
+      --warm:    #f5e6cc;
+      --brown:   #6b3f1f;
+      --brown2:  #9b5e2a;
+      --green:   #3a6b35;
+      --green2:  #5a9e52;
+      --amber:   #e8952a;
+      --red:     #c0392b;
+      --text:    #2c1a0e;
+      --muted:   #7a6152;
+      --white:   #ffffff;
+      --shadow:  0 8px 32px rgba(107,63,31,.13);
+      --radius:  18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--warm); }
+    ::-webkit-scrollbar-thumb { background: var(--brown2); border-radius: 99px; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(253,246,238,.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(107,63,31,.1);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem; font-weight: 900;
+      color: var(--brown);
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo span { font-style: italic; color: var(--green); }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .92rem; font-weight: 500;
+      color: var(--muted); transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--amber);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+
+    .nav-cart {
+      position: relative; cursor: pointer;
+      background: var(--brown); color: #fff;
+      border: none; border-radius: 50px;
+      padding: 10px 22px; font-size: .88rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      transition: background .25s, transform .2s;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .nav-cart:hover { background: var(--brown2); transform: translateY(-1px); }
+    .cart-count {
+      background: var(--amber); color: #fff;
+      border-radius: 50%; width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700;
+      transition: transform .3s;
+    }
+    .cart-count.bump { animation: bump .3s ease; }
+    @keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5)} }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; margin: -8px;
+      background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--brown); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+      transform-origin: center;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(253,246,238,.98);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 998;
+      padding: 16px 5% 24px;
+      border-bottom: 1px solid rgba(107,63,31,.12);
+      flex-direction: column; gap: 4px;
+      box-shadow: 0 8px 32px rgba(107,63,31,.12);
+      animation: mobileMenuIn .25s ease;
+    }
+    .mobile-menu.open { display: flex; }
+    @keyframes mobileMenuIn {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .mobile-menu a {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: .95rem; font-weight: 500;
+      color: var(--brown);
+      text-decoration: none;
+      transition: background .2s;
+      display: flex; align-items: center; gap: 10px;
+      min-height: 48px;
+    }
+    .mobile-menu a:active, .mobile-menu a:hover { background: var(--warm); }
+    .mobile-menu .m-cart-btn {
+      margin-top: 8px;
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px;
+      padding: 13px 20px; font-size: .92rem; font-weight: 600;
+      cursor: pointer; width: 100%; display: flex;
+      align-items: center; justify-content: center; gap: 10px;
+      transition: background .25s;
+      min-height: 48px;
+    }
+    .mobile-menu .m-cart-btn:hover { background: var(--green2); }
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 5% 60px;
+      gap: 60px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(90,158,82,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(232,149,42,.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(90,158,82,.15); color: var(--green);
+      border: 1px solid rgba(90,158,82,.3);
+      border-radius: 50px; padding: 7px 18px;
+      font-size: .82rem; font-weight: 600;
+      margin-bottom: 24px;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--green2); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--brown);
+      animation: fadeUp .8s .1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--green); }
+
+    .hero p {
+      margin-top: 20px; font-size: 1.05rem; color: var(--muted);
+      line-height: 1.75; max-width: 480px;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-buttons {
+      margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--green); color: #fff;
+      padding: 14px 32px; border-radius: 50px;
+      font-size: .95rem; font-weight: 600;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 18px rgba(58,107,53,.3);
+      min-height: 48px; display: inline-flex; align-items: center;
+    }
+    .btn-primary:hover { background: var(--green2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(58,107,53,.4); }
+
+    .btn-outline {
+      background: transparent; color: var(--brown);
+      padding: 14px 32px; border-radius: 50px;
+      font-size: .95rem; font-weight: 600;
+      border: 2px solid var(--brown); cursor: pointer; text-decoration: none;
+      transition: background .25s, color .25s, transform .2s;
+      min-height: 48px; display: inline-flex; align-items: center;
+    }
+    .btn-outline:hover { background: var(--brown); color: #fff; transform: translateY(-2px); }
+
+    .hero-stats {
+      margin-top: 52px; display: flex; gap: 40px;
+      animation: fadeUp .8s .4s ease both;
+    }
+    .stat h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--brown); }
+    .stat p { font-size: .82rem; color: var(--muted); margin-top: 3px; }
+    .hero-visual {
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    .hero-card {
+      border-radius: 20px; overflow: hidden;
+      position: relative; cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .hero-card:nth-child(1) { grid-row: 1/3; }
+
+    .hero-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .5s;
+    }
+    .hero-card:hover img { transform: scale(1.06); }
+    .hero-card-label {
+      position: absolute; bottom: 14px; left: 14px;
+      background: rgba(253,246,238,.92);
+      backdrop-filter: blur(8px);
+      border-radius: 10px; padding: 7px 14px;
+      font-size: .82rem; font-weight: 600; color: var(--brown);
+    }
+    section { padding: 80px 5%; }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(232,149,42,.12); color: var(--amber);
+      border-radius: 50px; padding: 5px 16px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+      color: var(--brown); line-height: 1.2;
+    }
+
+    .section-sub { color: var(--muted); font-size: 1rem; margin-top: 10px; max-width: 520px; line-height: 1.7; }
+    .band {
+      background: var(--brown); color: #fff;
+      overflow: hidden; padding: 16px 0;
+      white-space: nowrap;
+    }
+    .band-track {
+      display: inline-flex; gap: 48px;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .band-item { font-size: .88rem; font-weight: 500; opacity: .8; display: flex; align-items: center; gap: 16px; }
+    .band-item::after { content:'✦'; opacity:.4; }
+    .filter-wrap {
+      display: flex; gap: 10px; margin: 32px 0;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 9px 22px; border-radius: 50px;
+      border: 1.5px solid rgba(107,63,31,.2);
+      background: transparent; cursor: pointer;
+      font-size: .88rem; font-weight: 500; color: var(--muted);
+      transition: all .25s;
+      white-space: nowrap;
+      min-height: 40px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--brown); color: #fff; border-color: var(--brown);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      background: #fff; border-radius: var(--radius);
+      overflow: hidden; box-shadow: 0 4px 20px rgba(107,63,31,.07);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp .6s ease forwards;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(107,63,31,.16); }
+
+    .product-card .badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 5px 12px; border-radius: 50px;
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    }
+    .badge.fresh { background: var(--green); color: #fff; }
+    .badge.sale { background: var(--red); color: #fff; }
+    .badge.popular { background: var(--amber); color: #fff; }
+
+    .product-img-wrap { position: relative; height: 210px; overflow: hidden; }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+    .product-quick {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.35);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .product-card:hover .product-quick { opacity: 1; }
+    .quick-btn {
+      background: #fff; color: var(--brown);
+      border: none; border-radius: 50px;
+      padding: 10px 24px; font-weight: 600; font-size: .85rem;
+      cursor: pointer; transform: translateY(8px);
+      transition: transform .3s, background .25s;
+      min-height: 44px;
+    }
+    .product-card:hover .quick-btn { transform: translateY(0); }
+    .quick-btn:hover { background: var(--amber); color: #fff; }
+
+    .product-info { padding: 18px 20px 22px; }
+    .product-category { font-size: .75rem; color: var(--green); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--brown); margin-top: 5px; }
+    .product-desc { font-size: .82rem; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+    .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; gap: 8px; }
+    .product-price { font-size: 1.2rem; font-weight: 700; color: var(--brown); }
+    .product-price .old { font-size: .82rem; color: var(--muted); text-decoration: line-through; margin-right: 6px; font-weight: 400; }
+    .product-unit { font-size: .75rem; color: var(--muted); }
+
+    .add-btn {
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px;
+      width: 44px; height: 44px; font-size: 1.3rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .25s, transform .2s;
+      flex-shrink: 0;
+    }
+    .add-btn:hover { background: var(--green2); transform: scale(1.1); }
+
+    .star-row { display: flex; gap: 2px; margin-top: 8px; align-items: center; }
+    .star { color: #f0a500; font-size: .85rem; }
+    .star-count { font-size: .78rem; color: var(--muted); margin-left: 5px; }
+    .why-section {
+      background: var(--brown);
+      color: #fff;
+      border-radius: 32px;
+      margin: 0 4%;
+      padding: 70px 6%;
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 60px; align-items: center;
+    }
+
+    .why-section .section-title { color: #fff; }
+    .why-section .section-sub { color: rgba(255,255,255,.65); }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .why-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 24px;
+      transition: background .3s;
+    }
+    .why-card:hover { background: rgba(255,255,255,.14); }
+    .why-icon { font-size: 2rem; margin-bottom: 12px; }
+    .why-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 7px; }
+    .why-card p { font-size: .83rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 24px; margin-top: 44px; }
+    .testi-card {
+      background: #fff; border-radius: var(--radius);
+      padding: 28px; box-shadow: 0 4px 20px rgba(107,63,31,.07);
+      position: relative;
+    }
+    .testi-quote { font-size: 3rem; color: var(--warm); font-family: 'Playfair Display', serif; line-height: 1; }
+    .testi-text { font-size: .9rem; color: var(--muted); line-height: 1.7; margin-top: 6px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--warm); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; font-size: .9rem; color: var(--brown); }
+    .testi-loc { font-size: .78rem; color: var(--muted); }
+    .steps { display: flex; gap: 0; margin-top: 44px; flex-wrap: wrap; }
+    .step {
+      flex: 1; min-width: 200px;
+      text-align: center; padding: 32px 24px;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '→';
+      position: absolute; right: -10px; top: 40px;
+      font-size: 1.5rem; color: var(--amber); opacity: .5;
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--warm); color: var(--brown);
+      font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      transition: background .3s, transform .3s;
+    }
+    .step:hover .step-num { background: var(--amber); color: #fff; transform: scale(1.1); }
+    .step h4 { font-size: .95rem; font-weight: 600; color: var(--brown); }
+    .step p { font-size: .82rem; color: var(--muted); margin-top: 7px; line-height: 1.6; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 44px; align-items: start; }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--brown); margin-bottom: 24px; }
+    .contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+    .contact-icon { font-size: 1.4rem; margin-top: 2px; flex-shrink: 0; }
+    .contact-item p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .contact-item strong { color: var(--brown); font-size: .92rem; display: block; margin-bottom: 3px; }
+
+    .contact-form { background: #fff; border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown); margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--brown); margin-bottom: 7px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid rgba(107,63,31,.15);
+      border-radius: 12px; font-family: inherit; font-size: .9rem;
+      color: var(--text); background: var(--cream);
+      outline: none; transition: border-color .25s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .submit-btn {
+      width: 100%; padding: 14px;
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: background .25s, transform .2s;
+      margin-top: 6px; min-height: 48px;
+    }
+    .submit-btn:hover { background: var(--green2); transform: translateY(-1px); }
+    footer {
+      background: var(--text); color: rgba(255,255,255,.7);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { margin-bottom: 16px; display: inline-flex; }
+    .footer-brand p { font-size: .87rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h5 { color: #fff; font-size: .92rem; font-weight: 600; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem; transition: color .25s; }
+    .footer-col a:hover { color: var(--amber); }
+    .social-row { display: flex; gap: 12px; margin-top: 20px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; cursor: pointer;
+      transition: background .25s;
+      text-decoration: none;
+      min-width: 38px;
+    }
+    .social-btn:hover { background: var(--amber); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-bottom p { font-size: .82rem; }
+    .identity-strip {
+      background: var(--warm);
+      border-top: 1px solid rgba(107,63,31,.1);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      z-index: 1100; opacity: 0; pointer-events: none;
+      transition: opacity .35s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 400px; max-width: 95vw;
+      background: var(--cream);
+      z-index: 1200;
+      transform: translateX(110%);
+      transition: transform .4s cubic-bezier(.25,.8,.25,1);
+      display: flex; flex-direction: column;
+    }
+    .cart-sidebar.open { transform: translateX(0); }
+
+    .cart-header {
+      padding: 24px 24px 20px;
+      border-bottom: 1px solid rgba(107,63,31,.1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-header h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown); }
+    .close-cart {
+      background: var(--warm); border: none; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .25s;
+      flex-shrink: 0;
+    }
+    .close-cart:hover { background: var(--amber); color: #fff; }
+
+    .cart-items { flex: 1; overflow-y: auto; padding: 20px 24px; }
+    .cart-empty { text-align: center; padding: 60px 0; color: var(--muted); }
+    .cart-empty .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+    .cart-item {
+      display: flex; gap: 14px; align-items: center;
+      background: #fff; border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; box-shadow: 0 2px 10px rgba(107,63,31,.06);
+    }
+    .cart-item-img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-weight: 600; font-size: .9rem; color: var(--brown); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-price { font-size: .85rem; color: var(--green); margin-top: 3px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--warm); border: none; cursor: pointer;
+      font-size: 1rem; font-weight: 700; transition: background .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn:hover { background: var(--amber); color: #fff; }
+    .qty-num { font-size: .9rem; font-weight: 600; min-width: 20px; text-align: center; }
+    .cart-item-del { background: none; border: none; cursor: pointer; color: #ccc; font-size: 1.1rem; transition: color .2s; flex-shrink: 0; padding: 8px; }
+    .cart-item-del:hover { color: var(--red); }
+
+    .cart-footer {
+      padding: 20px 24px 28px;
+      border-top: 1px solid rgba(107,63,31,.1);
+    }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cart-total span { font-size: 1.05rem; font-weight: 700; color: var(--brown); }
+    .checkout-btn {
+      width: 100%; padding: 15px;
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: background .25s, transform .2s;
+      min-height: 48px;
+    }
+    .checkout-btn:hover { background: var(--green2); transform: translateY(-1px); }
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--brown); color: #fff;
+      padding: 13px 28px; border-radius: 50px;
+      font-size: .9rem; font-weight: 500;
+      opacity: 0; transition: opacity .3s, transform .3s;
+      z-index: 2000;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5);
+      z-index: 1500; opacity: 0; pointer-events: none;
+      transition: opacity .3s; display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--cream); border-radius: 24px;
+      width: 640px; max-width: 100%; max-height: 90vh;
+      overflow-y: auto; padding: 36px;
+      transform: scale(.95); transition: transform .3s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; gap: 12px; }
+    .modal-close {
+      background: var(--warm); border: none; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .modal-img { width: 100%; border-radius: 16px; object-fit: cover; aspect-ratio: 1; }
+    .modal-info h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--brown); }
+    .modal-info .price { font-size: 1.6rem; font-weight: 700; color: var(--green); margin: 12px 0; }
+    .modal-info p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+    .modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .modal-tag { background: var(--warm); border-radius: 50px; padding: 5px 14px; font-size: .78rem; color: var(--brown); font-weight: 500; }
+    .modal-add {
+      margin-top: 20px; width: 100%; padding: 13px;
+      background: var(--green); color: #fff;
+      border: none; border-radius: 50px; font-size: .95rem; font-weight: 600;
+      cursor: pointer; transition: background .25s; min-height: 48px;
+    }
+    .modal-add:hover { background: var(--green2); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 1200px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-brand p { max-width: 100%; }
+    }
+    @media (max-width: 960px) {
+      section { padding: 64px 5%; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 110px;
+        text-align: center;
+        gap: 44px;
+        min-height: auto;
+        padding-bottom: 64px;
+      }
+      .hero p { max-width: 100%; margin-left: auto; margin-right: auto; }
+      .hero-stats { justify-content: center; }
+      .hero-buttons { justify-content: center; }
+
+      .hero-visual {
+        max-width: 480px;
+        margin: 0 auto;
+        grid-template-rows: auto;
+      }
+      .hero-card:nth-child(1) { grid-row: auto; grid-column: 1 / -1; height: 220px; }
+
+      .why-section { grid-template-columns: 1fr; margin: 0 2%; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+      .modal-img { max-height: 260px; object-fit: cover; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 0 4%; gap: 8px; }
+      .nav-logo { font-size: 1.05rem; gap: 6px; flex-shrink: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .nav-logo .logo-emoji { display: none; }
+      .nav-right { gap: 8px; flex-shrink: 0; }
+      .nav-cart { padding: 8px 12px; font-size: .82rem; min-height: 40px; gap: 6px; }
+      .cart-count { width: 18px; height: 18px; font-size: .7rem; }
+      .cart-text { display: none; }
+      section { padding: 50px 4%; }
+      .hero { padding: 96px 4% 50px; gap: 32px; }
+      .hero h1 { font-size: clamp(2rem, 7vw, 2.6rem); }
+      .hero p { font-size: .95rem; }
+      .hero-stats { flex-wrap: wrap; gap: 16px; }
+      .stat { text-align: center; min-width: 80px; }
+      .hero-buttons { gap: 12px; }
+      .btn-primary, .btn-outline { padding: 12px 24px; font-size: .9rem; }
+
+      .hero-visual { max-width: 100%; }
+      .hero-card:nth-child(1) { height: 180px; }
+      .band-item { font-size: .8rem; }
+      .filter-wrap {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        gap: 8px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+        margin: 24px 0;
+      }
+      .filter-wrap::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; padding: 8px 16px; font-size: .82rem; }
+      .product-grid { gap: 12px; }
+      .product-img-wrap { height: 160px; }
+      .product-info { padding: 12px 14px 16px; }
+      .product-name { font-size: 1rem; }
+      .product-desc { font-size: .8rem; }
+      .product-price { font-size: 1.05rem; }
+      .add-btn { width: 38px; height: 38px; font-size: 1.1rem; }
+      .product-quick {
+        opacity: 1 !important;
+        background: linear-gradient(transparent 30%, rgba(0,0,0,.55) 100%);
+        align-items: flex-end;
+        padding-bottom: 14px;
+      }
+      .quick-btn {
+        transform: none !important;
+        padding: 8px 18px;
+        font-size: .8rem;
+        min-height: 38px;
+      }
+      .why-section { border-radius: 20px; padding: 44px 5%; margin: 0; }
+      .why-grid { grid-template-columns: 1fr; gap: 16px; }
+      .why-card { padding: 20px; }
+      .steps { flex-direction: column; gap: 4px; }
+      .step:not(:last-child)::after { display: none; }
+      .step { padding: 20px 16px; min-width: unset; }
+      .testi-grid { grid-template-columns: 1fr; margin-top: 32px; }
+      .contact-form { padding: 24px 20px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .footer-brand { grid-column: auto; }
+      .footer-brand p { max-width: 100%; }
+      .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+      .footer-bottom p { text-align: center !important; }
+      .cart-sidebar { width: 100vw; max-width: 100vw; }
+      .modal-overlay { padding: 8px; }
+      .modal { padding: 24px 18px; border-radius: 20px; }
+      .modal-img { max-height: 200px; }
+    }
+    @media (max-width: 400px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.9rem; }
+      .section-title { font-size: 1.7rem; }
+      .nav-logo { font-size: 1.15rem; }
+      .hero-stats { justify-content: space-around; }
+    }
+    @media (hover: none) {
+      .product-quick {
+        opacity: 1 !important;
+        background: linear-gradient(transparent 30%, rgba(0,0,0,.5) 100%);
+        align-items: flex-end;
+        padding-bottom: 12px;
+      }
+      .quick-btn { transform: none !important; }
+      .product-card:hover { transform: none; box-shadow: 0 4px 20px rgba(107,63,31,.07); }
+      .product-card:hover .product-img-wrap img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <span class="logo-emoji"></span>Ternak<span>Segar</span> Sukabumi
+  </a>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#keunggulan">Keunggulan</a></li>
+    <li><a href="#cara-pesan">Cara Pesan</a></li>
+    <li><a href="#ulasan">Ulasan</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart" onclick="toggleCart()">
+      🛒 <span class="cart-text">Keranjang</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#produk"     onclick="closeMenu()">🥩 Produk</a>
+  <a href="#keunggulan" onclick="closeMenu()">✅ Keunggulan</a>
+  <a href="#cara-pesan" onclick="closeMenu()">📋 Cara Pesan</a>
+  <a href="#ulasan"     onclick="closeMenu()">⭐ Ulasan</a>
+  <a href="#kontak"     onclick="closeMenu()">📞 Kontak</a>
+  <button class="m-cart-btn" onclick="closeMenu(); toggleCart()">
+    🛒 Keranjang <span id="mobileCartCount" style="background:rgba(255,255,255,.3);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem">0</span>
+  </button>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge"><span class="dot"></span> Produk Segar Langsung dari Peternak Sukabumi</div>
+    <h1>Produk <em>Peternakan</em><br>Terbaik untuk Keluargamu</h1>
+    <p>Daging, susu, telur, dan produk olahan berkualitas tinggi dan dipilih langsung dari peternak lokal terpercaya di Sukabumi dan Jawa Barat.</p>
+    <div class="hero-buttons">
+      <a href="#produk" class="btn-primary">Lihat Produk ↓</a>
+      <a href="#kontak" class="btn-outline">Hubungi Kami</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>50+</h3><p>Produk Tersedia</p></div>
+      <div class="stat"><h3>1.2k+</h3><p>Pelanggan Puas</p></div>
+      <div class="stat"><h3>100%</h3><p>Halal &amp; Segar</p></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <img src="Choice_Tenderloin_Roast-35570-1.webp" alt="Daging Sapi"/>
+      <div class="hero-card-label">🥩 Daging Sapi</div>
+    </div>
+    <div class="hero-card">
+      <img src="ciri-ciri-susu-sapi-segar-sudah-basi-1.jpeg" alt="Susu Segar"/>
+      <div class="hero-card-label">🥛 Susu Segar</div>
+    </div>
+    <div class="hero-card">
+      <img src="37508289.avif" alt="Telur Ayam"/>
+      <div class="hero-card-label">🥚 Telur Ayam</div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="band-track" id="bandTrack">
+    <span class="band-item">🐄 Daging Sapi Premium</span>
+    <span class="band-item">🐔 Ayam Kampung Organik</span>
+    <span class="band-item">🥛 Susu Sapi Segar</span>
+    <span class="band-item">🥚 Telur Omega-3</span>
+    <span class="band-item">🐑 Daging Kambing</span>
+    <span class="band-item">🧀 Keju Lokal</span>
+    <span class="band-item">🥓 Sosis Sapi</span>
+    <span class="band-item">🍗 Nugget Ayam</span>
+    <span class="band-item">🐄 Daging Sapi Premium</span>
+    <span class="band-item">🐔 Ayam Kampung Organik</span>
+    <span class="band-item">🥛 Susu Sapi Segar</span>
+    <span class="band-item">🥚 Telur Omega-3</span>
+    <span class="band-item">🐑 Daging Kambing</span>
+    <span class="band-item">🧀 Keju Lokal</span>
+    <span class="band-item">🥓 Sosis Sapi</span>
+    <span class="band-item">🍗 Nugget Ayam</span>
+  </div>
+</div>
+
+<section id="produk">
+  <div class="reveal">
+    <span class="section-tag">Katalog Produk</span>
+    <h2 class="section-title">Pilihan Produk <em style="font-style:italic;color:var(--green)">Terlengkap</em></h2>
+    <p class="section-sub">Semua produk berasal dari peternak lokal bersertifikat. Segar, halal, dan higienis.</p>
+  </div>
+
+  <div class="filter-wrap reveal">
+    <button class="filter-btn active" onclick="filterProducts('semua', this)">Semua</button>
+    <button class="filter-btn" onclick="filterProducts('daging', this)">🥩 Daging</button>
+    <button class="filter-btn" onclick="filterProducts('unggas', this)">🐔 Unggas</button>
+    <button class="filter-btn" onclick="filterProducts('susu', this)">🥛 Susu &amp; Olahan</button>
+    <button class="filter-btn" onclick="filterProducts('telur', this)">🥚 Telur</button>
+    <button class="filter-btn" onclick="filterProducts('olahan', this)">🍱 Produk Olahan</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+  </div>
+</section>
+
+<div class="why-section reveal" id="keunggulan">
+  <div>
+    <span class="section-tag" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)">Mengapa Kami</span>
+    <h2 class="section-title">Komitmen Kami untuk <em style="font-style:italic;color:var(--amber)">Kualitas</em></h2>
+    <p class="section-sub">Dari kandang ke meja makan, kami menjaga standar kualitas tertinggi di setiap tahap.</p>
+    <a href="#kontak" class="btn-outline" style="margin-top:28px;display:inline-flex;color:#fff;border-color:rgba(255,255,255,.4);padding:12px 28px">Hubungi Kami →</a>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <h4>Halal Bersertifikat</h4>
+      <p>Semua produk kami telah mendapatkan sertifikasi halal dari MUI dan lembaga terpercaya.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h4>100% Organik</h4>
+      <p>Pakan hewan kami bebas antibiotik dan hormon buatan. Sehat untuk ternak, sehat untuk Anda.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🚚</div>
+      <h4>Pengiriman Kilat</h4>
+      <p>Produk dikirim dalam kemasan cold-chain untuk menjaga kesegaran hingga di tangan Anda.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤝</div>
+      <h4>Langsung dari Peternak</h4>
+      <p>Tanpa perantara, Anda mendapatkan harga terbaik sekaligus mendukung peternak lokal.</p>
+    </div>
+  </div>
+</div>
+
+<section id="cara-pesan" style="background: var(--warm); border-radius: 32px; margin: 40px 4%;">
+  <div class="reveal" style="text-align:center; max-width: 560px; margin: 0 auto 20px;">
+    <span class="section-tag">Cara Pemesanan</span>
+    <h2 class="section-title">Mudah &amp; Cepat dalam <em style="font-style:italic;color:var(--green)">4 Langkah</em></h2>
+  </div>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Pilih Produk</h4>
+      <p>Jelajahi katalog kami dan pilih produk yang Anda inginkan.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Tambah ke Keranjang</h4>
+      <p>Klik tombol keranjang dan sesuaikan jumlah pesanan Anda.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Isi Data &amp; Bayar</h4>
+      <p>Lengkapi alamat pengiriman dan pilih metode pembayaran.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Terima Pesanan</h4>
+      <p>Produk dikirim segar ke pintu rumah Anda dalam 1-2 hari.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ulasan">
+  <div class="reveal" style="text-align:center;">
+    <span class="section-tag">Testimoni</span>
+    <h2 class="section-title">Apa Kata <em style="font-style:italic;color:var(--green)">Pelanggan Kami</em></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Daging sapinya empuk dan segar banget! Kelihatan beda dari yang di supermarket. Keluarga suka semua, pasti pesan lagi sih puas banget.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Bu Stalin</div>
+          <div class="testi-loc">⭐⭐⭐⭐⭐ · Bogor, Jawa Barat</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Susu sapi segarnya beda banget rasanya. Lebih creamy dan tidak ada bau amis. Anak-anak doyan banget minum susu sekarang!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">Pak Rommel</div>
+          <div class="testi-loc">⭐⭐⭐⭐⭐ · Jakarta Selatan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Telur organiknya kuning telurnya lebih pekat, tanda gizinya tinggi. Pengiriman cepat dan kemasannya aman, nggak ada yang pecah.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🍳</div>
+        <div>
+          <div class="testi-name">Chef Juna</div>
+          <div class="testi-loc">⭐⭐⭐⭐⭐ · Bandung, Jawa Barat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" style="background: var(--cream);">
+  <div class="reveal">
+    <span class="section-tag">Kontak</span>
+    <h2 class="section-title">Hubungi &amp; Pesan <em style="font-style:italic;color:var(--green)">Sekarang</em></h2>
+    <p class="section-sub">Ada pertanyaan atau ingin pesan dalam jumlah besar? Tim kami siap membantu Anda.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <h3>Informasi Kontak</h3>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <strong>Alamat</strong>
+          <p>Jl. Ahmad Yani No. 7, Kecamatan Warudoyong,<br>Kota Sukabumi, Jawa Barat 43131</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <strong>Telepon / WhatsApp</strong>
+          <p>0895-3952-54353<br>Senin – Sabtu, 08.00 – 18.00 WIB</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <div>
+          <strong>Email</strong>
+          <p>ridwan.ternak@gmail.com<br>m.ridwan@apps.ipb.ac.id</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🛒</span>
+        <div>
+          <strong>Marketplace</strong>
+          <p>Shopee: TernakSegar.Sukabumi<br>Tokopedia: TernakSegar.id</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Formulir Pemesanan</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Nama Anda" id="formNama" autocomplete="name"/>
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" placeholder="08xx-xxxx-xxxx" id="formWA" autocomplete="tel" inputmode="tel"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Produk yang Diminati</label>
+        <select id="formProduk">
+          <option value="">-- Pilih Produk --</option>
+          <option>Daging Sapi Has Dalam</option>
+          <option>Daging Sapi Iga</option>
+          <option>Ayam Kampung Organik</option>
+          <option>Susu Sapi Segar</option>
+          <option>Telur Ayam Kampung</option>
+          <option>Daging Kambing Muda</option>
+          <option>Keju Lokal Bogor</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Alamat Pengiriman</label>
+        <input type="text" placeholder="Jl., Kecamatan, Kota, Provinsi" id="formAlamat" autocomplete="street-address"/>
+      </div>
+      <div class="form-group">
+        <label>Pesan / Catatan Tambahan</label>
+        <textarea placeholder="Jumlah pesanan, waktu pengiriman, dll." id="formPesan"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitOrder()">📦 Kirim Pesanan via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="color:var(--amber)"> Ternak<span style="color:#fff;font-style:normal">Segar</span> Sukabumi</a>
+      <p>Platform penjualan produk peternakan premium langsung dari peternak lokal terpercaya di Sukabumi dan sekitarnya.</p>
+      <div class="social-row">
+        <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+        <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+        <a class="social-btn" href="#" aria-label="TikTok">🎵</a>
+        <a class="social-btn" href="#" aria-label="Marketplace">🛒</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Produk</h5>
+      <ul>
+        <li><a href="#">Daging Sapi</a></li>
+        <li><a href="#">Daging Ayam</a></li>
+        <li><a href="#">Daging Kambing</a></li>
+        <li><a href="#">Susu &amp; Olahan</a></li>
+        <li><a href="#">Telur</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Layanan</h5>
+      <ul>
+        <li><a href="#">Pengiriman</a></li>
+        <li><a href="#">Pemesanan Grosir</a></li>
+        <li><a href="#">Kemitraan</a></li>
+        <li><a href="#">Lacak Pesanan</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Perusahaan</h5>
+      <ul>
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Blog &amp; Resep</a></li>
+        <li><a href="#">Kebijakan Privasi</a></li>
+        <li><a href="#">Syarat &amp; Ketentuan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 TernakSegar Sukabumi. Dibuat dengan ❤️ untuk mendukung peternak lokal Sukabumi.</p>
+    <p style="text-align:right;line-height:1.7">
+      <strong style="color:rgba(255,255,255,.85)">Muhamad Ridwan</strong> · NIM J1409251026<br>
+      <span style="font-size:.78rem">Prodi Teknologi dan Manajemen Ternak · SV IPB</span><br>
+      <span style="font-size:.78rem;opacity:.6">Tugas Pertemuan 12 — Penerapan Komputasi Data Peternakan</span>
+    </p>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 Keranjang</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Keranjang masih kosong</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotal">Rp 0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Lanjut ke Pembayaran →</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div id="modalCategory" class="product-category"></div>
+        <h2 id="modalName" style="font-family:'Playfair Display',serif;font-size:clamp(1.3rem,4vw,1.6rem);color:var(--brown)"></h2>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="modalImg" class="modal-img" src="" alt=""/>
+      <div class="modal-info">
+        <div class="star-row" id="modalStars"></div>
+        <div class="price" id="modalPrice" style="font-size:clamp(1.3rem,4vw,1.6rem);font-weight:700;color:var(--green);margin:14px 0"></div>
+        <p id="modalDesc" style="font-size:.9rem;color:var(--muted);line-height:1.7"></p>
+        <div class="modal-tags" id="modalTags"></div>
+        <button class="modal-add" id="modalAddBtn">+ Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const products = [
+    {
+      id: 1,
+      name: "Daging Sapi Has Dalam",
+      category: "daging",
+      categoryLabel: "Daging Sapi",
+      price: 145000,
+      oldPrice: 165000,
+      unit: "/500 gr",
+      badge: "sale",
+      badgeText: "Promo",
+      stars: 5,
+      reviews: 128,
+      desc: "Potongan has dalam premium dari sapi lokal Jawa. Tekstur empuk dan marbling sempurna, cocok untuk steak, rendang, atau sop.",
+      tags: ["Halal", "Segar", "Bebas Hormon", "Lokal"],
+      img: "DagingSapiTenderloinHasDalam1_e0267a8d-cf52-4806-a84a-c66427b4a76f_900x900.jpeg",
+      delay: 0
+    },
+    {
+      id: 2,
+      name: "Ayam Kampung Organik",
+      category: "unggas",
+      categoryLabel: "Unggas",
+      price: 68000,
+      oldPrice: null,
+      unit: "/ekor (~1 kg)",
+      badge: "popular",
+      badgeText: "Terlaris",
+      stars: 5,
+      reviews: 203,
+      desc: "Ayam kampung asli diternakkan secara free-range. Tekstur kenyal dan rasa gurih khas ayam kampung yang tidak ada duanya.",
+      tags: ["Organik", "Free-Range", "Halal", "Non-GMO"],
+      img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=500&q=80",
+      delay: 1
+    },
+    {
+      id: 3,
+      name: "Susu Sapi Segar Murni",
+      category: "susu",
+      categoryLabel: "Susu & Olahan",
+      price: 22000,
+      oldPrice: null,
+      unit: "/liter",
+      badge: "fresh",
+      badgeText: "Segar",
+      stars: 5,
+      reviews: 97,
+      desc: "Susu segar murni dari sapi perah FH yang diberi pakan hijauan alami. Tanpa pengawet, langsung dari peternakan ke tangan Anda.",
+      tags: ["Raw Milk", "Non-UHT", "Halal", "Segar Harian"],
+      img: "ciri-ciri-susu-sapi-segar-sudah-basi-1.jpeg",
+      delay: 2
+    },
+    {
+      id: 4,
+      name: "Telur Ayam Kampung",
+      category: "telur",
+      categoryLabel: "Telur",
+      price: 35000,
+      oldPrice: null,
+      unit: "/15 butir",
+      badge: "fresh",
+      badgeText: "Segar",
+      stars: 4,
+      reviews: 156,
+      desc: "Telur ayam kampung segar dengan kuning telur yang lebih pekat dan kandungan gizi tinggi. Dipanen langsung setiap pagi.",
+      tags: ["Free-Range", "Organik", "Halal", "Omega-3 Tinggi"],
+      img: "37508289.avif",
+      delay: 3
+    },
+    {
+      id: 5,
+      name: "Daging Kambing Muda",
+      category: "daging",
+      categoryLabel: "Daging Kambing",
+      price: 120000,
+      oldPrice: null,
+      unit: "/500 gr",
+      badge: "fresh",
+      badgeText: "Segar",
+      stars: 4,
+      reviews: 74,
+      desc: "Daging kambing muda dengan aroma minimal dan tekstur lembut. Ideal untuk gulai, sate, atau tongseng spesial.",
+      tags: ["Muda", "Halal", "Lokal", "Rendah Lemak"],
+      img: "manfaat-daging-kambing-untuk-darah-rendah-ini-faktanya.avif",
+      delay: 4
+    },
+    {
+      id: 6,
+      name: "Keju Lokal Bogor",
+      category: "susu",
+      categoryLabel: "Susu & Olahan",
+      price: 55000,
+      oldPrice: 65000,
+      unit: "/250 gr",
+      badge: "sale",
+      badgeText: "Promo",
+      stars: 5,
+      reviews: 42,
+      desc: "Keju mozarella buatan lokal dari susu sapi segar peternakan Bogor. Lembut, stretchy, dan cocok untuk pizza maupun pasta.",
+      tags: ["Artisan", "Lokal", "Halal", "No Preservative"],
+      img: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500&q=80",
+      delay: 5
+    },
+    {
+      id: 7,
+      name: "Sosis Sapi Homemade",
+      category: "olahan",
+      categoryLabel: "Produk Olahan",
+      price: 48000,
+      oldPrice: null,
+      unit: "/250 gr (10 pcs)",
+      badge: "popular",
+      badgeText: "Favorit",
+      stars: 4,
+      reviews: 89,
+      desc: "Sosis sapi tanpa pengawet buatan tangan. Kaya daging, rendah tepung, cocok untuk sarapan bergizi anak-anak.",
+      tags: ["No Pengawet", "Halal", "Tinggi Protein", "Siap Masak"],
+      img: "image-68.jpeg",
+      delay: 6
+    },
+    {
+      id: 8,
+      name: "Nugget Ayam Kampung",
+      category: "olahan",
+      categoryLabel: "Produk Olahan",
+      price: 42000,
+      oldPrice: null,
+      unit: "/250 gr",
+      badge: "fresh",
+      badgeText: "Baru",
+      stars: 4,
+      reviews: 61,
+      desc: "Nugget dari daging ayam kampung organik. Dilapisi tepung panir renyah dan bebas MSG. Pilihan sehat untuk cemilan keluarga.",
+      tags: ["No MSG", "Organik", "Halal", "Renyah"],
+      img: "Homemade-Baked-Chicken-Nuggets-Front-Dip.jpg",
+      delay: 7
+    }
+  ];
+  let cart = [];
+  let currentFilter = 'semua';
+  function renderProducts(filter) {
+    const grid = document.getElementById('productGrid');
+    const filtered = filter === 'semua' ? products : products.filter(p => p.category === filter);
+    grid.innerHTML = '';
+    filtered.forEach((p, i) => {
+      const priceStr = `Rp ${p.price.toLocaleString('id-ID')}`;
+      const oldStr = p.oldPrice ? `<span class="old">Rp ${p.oldPrice.toLocaleString('id-ID')}</span>` : '';
+      grid.innerHTML += `
+        <div class="product-card" style="animation-delay:${i * 0.08}s" data-id="${p.id}">
+          <div class="badge ${p.badge}">${p.badgeText}</div>
+          <div class="product-img-wrap">
+            <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+            <div class="product-quick">
+              <button class="quick-btn" onclick="openModal(${p.id})">👁 Lihat Detail</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-category">${p.categoryLabel}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.desc.slice(0, 75)}...</div>
+            <div class="star-row">
+              ${[...Array(5)].map((_,s) => `<span class="star" style="color:${s < p.stars ? '#f0a500' : '#ddd'}">★</span>`).join('')}
+              <span class="star-count">(${p.reviews})</span>
+            </div>
+            <div class="product-footer">
+              <div>
+                <div class="product-price">${oldStr}${priceStr}</div>
+                <div class="product-unit">${p.unit}</div>
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})" title="Tambah ke Keranjang" aria-label="Tambah ${p.name} ke keranjang">+</button>
+            </div>
+          </div>
+        </div>`;
+    });
+  }
+
+  function filterProducts(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+  function addToCart(id) {
+    const p = products.find(p => p.id === id);
+    const existing = cart.find(c => c.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ ...p, qty: 1 });
+    updateCartUI();
+    showToast(`✅ ${p.name} ditambahkan!`);
+    const count = document.getElementById('cartCount');
+    count.classList.remove('bump');
+    void count.offsetWidth;
+    count.classList.add('bump');
+  }
+
+  function updateCartUI() {
+    const total = cart.reduce((s, c) => s + c.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+    const mc = document.getElementById('mobileCartCount');
+    if (mc) mc.textContent = total;
+
+    const container = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Keranjang masih kosong</p></div>`;
+      document.getElementById('cartTotal').textContent = 'Rp 0';
+      return;
+    }
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img class="cart-item-img" src="${item.img}" alt="${item.name}"/>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">Rp ${item.price.toLocaleString('id-ID')} ${item.unit}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)" aria-label="Kurangi">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)" aria-label="Tambah">+</button>
+          </div>
+        </div>
+        <button class="cart-item-del" onclick="removeCart(${item.id})" aria-label="Hapus">🗑</button>
+      </div>
+    `).join('');
+
+    const grandTotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    document.getElementById('cartTotal').textContent = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    updateCartUI();
+  }
+
+  function removeCart(id) {
+    cart = cart.filter(c => c.id !== id);
+    updateCartUI();
+  }
+
+  function toggleCart() {
+    document.getElementById('cartOverlay').classList.toggle('open');
+    document.getElementById('cartSidebar').classList.toggle('open');
+    closeMobileMenuOnly();
+  }
+
+  function checkout() {
+    if (cart.length === 0) { showToast('❌ Keranjang kosong!'); return; }
+    const lines = cart.map(c => `${c.name} x${c.qty} = Rp ${(c.price*c.qty).toLocaleString('id-ID')}`).join('%0A');
+    const total = cart.reduce((s,c) => s+c.price*c.qty, 0);
+    const msg = `Halo TernakSegar Sukabumi! Saya ingin memesan:%0A%0A${lines}%0A%0ATotal: Rp ${total.toLocaleString('id-ID')}`;
+    window.open(`https://wa.me/62895395254353?text=${msg}`, '_blank');
+  }
+  function openModal(id) {
+    const p = products.find(p => p.id === id);
+    document.getElementById('modalName').textContent = p.name;
+    document.getElementById('modalCategory').textContent = p.categoryLabel;
+    document.getElementById('modalImg').src = p.img;
+    document.getElementById('modalImg').alt = p.name;
+    const oldStr = p.oldPrice ? `<s style="font-size:.9rem;color:var(--muted);font-weight:400">Rp ${p.oldPrice.toLocaleString('id-ID')}</s> ` : '';
+    document.getElementById('modalPrice').innerHTML = `${oldStr}Rp ${p.price.toLocaleString('id-ID')} <small style="font-size:.75rem;font-weight:400;color:var(--muted)">${p.unit}</small>`;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalStars').innerHTML = [...Array(5)].map((_,s) => `<span class="star" style="color:${s < p.stars ? '#f0a500' : '#ddd'}">★</span>`).join('') + `<span class="star-count">(${p.reviews} ulasan)</span>`;
+    document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+    document.getElementById('modalAddBtn').onclick = () => { addToCart(id); document.getElementById('modalOverlay').classList.remove('open'); };
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay')) {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    const isOpen = menu.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  function closeMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    menu.classList.remove('open');
+    hamburger.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeMobileMenuOnly() {
+    const menu = document.getElementById('mobileMenu');
+    if (menu.classList.contains('open')) {
+      closeMenu();
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    if (menu.classList.contains('open') &&
+        !menu.contains(e.target) &&
+        !hamburger.contains(e.target)) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+      if (document.getElementById('cartSidebar').classList.contains('open')) {
+        document.getElementById('cartOverlay').classList.remove('open');
+        document.getElementById('cartSidebar').classList.remove('open');
+      }
+      closeMenu();
+    }
+  });
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+  function submitOrder() {
+    const nama = document.getElementById('formNama').value.trim();
+    const wa = document.getElementById('formWA').value.trim();
+    const produk = document.getElementById('formProduk').value;
+    const alamat = document.getElementById('formAlamat').value.trim();
+    const pesan = document.getElementById('formPesan').value.trim();
+
+    if (!nama || !wa) { showToast('❌ Harap isi nama dan nomor WhatsApp!'); return; }
+
+    const msg = `Halo TernakSegar Sukabumi!%0A%0ANama: ${nama}%0ANo WA: ${wa}%0AProduk: ${produk || 'Belum dipilih'}%0AAlamat: ${alamat || '-'}%0ACatatan: ${pesan || '-'}`;
+    window.open(`https://wa.me/62895395254353?text=${msg}`, '_blank');
+    showToast('✅ Mengalihkan ke WhatsApp...');
+  }
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80) el.classList.add('visible');
+    });
+  }, { passive: true });
+  renderProducts('semua');
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80) el.classList.add('visible');
+    });
+  }, 100);
+</script>
+</body>
+</html>
